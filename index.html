@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Critters Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Kitchen Critters</h1>
+      <p class="tagline">A cooking timer where your critter evolves while your food cooks.</p>
+    </header>
+
+    <!-- Preset foods. Each one hatches a different critter. -->
+    <section class="presets" aria-label="Preset timers">
+      <button class="preset" data-seconds="390" data-critter="dumpli">Soft-boiled egg<span>6:30</span></button>
+      <button class="preset" data-seconds="600" data-critter="noodlet">Pasta<span>10:00</span></button>
+      <button class="preset" data-seconds="1080" data-critter="pudd">Rice<span>18:00</span></button>
+      <button class="preset" data-seconds="720" data-critter="dumpli">Cookies<span>12:00</span></button>
+      <button class="preset" data-seconds="300" data-critter="noodlet">Steak rest<span>5:00</span></button>
+    </section>
+
+    <!-- Custom time entry -->
+    <form class="custom" id="custom-form">
+      <label>Min <input type="number" id="custom-min" min="0" max="180" value="3"></label>
+      <label>Sec <input type="number" id="custom-sec" min="0" max="59" value="0"></label>
+      <button type="submit">Set custom time</button>
+    </form>
+
+    <!-- The critter sits inside a progress ring -->
+    <section class="stage">
+      <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="ring-track" cx="110" cy="110" r="100"></circle>
+        <circle class="ring-fill" id="ring-fill" cx="110" cy="110" r="100"></circle>
+      </svg>
+      <div class="critter" id="critter"></div>
+    </section>
+
+    <p class="status" id="status">Pick a food to hatch a critter.</p>
+    <p class="time" id="time">0:00</p>
+
+    <div class="controls">
+      <button id="start-btn" disabled>Start</button>
+      <button id="pause-btn" disabled>Pause</button>
+      <button id="reset-btn" disabled>Reset</button>
+    </div>
+
+    <!-- Every critter you fully evolve gets recorded here -->
+    <section class="collection">
+      <h2>Your Critter Collection</h2>
+      <ul id="collection-list"></ul>
+    </section>
+  </main>
+
+  <script src="critters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
